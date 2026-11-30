@@ -1,110 +1,479 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An ongoing human-readable proof project on the generalized Riemann hypothesis for Dirichlet L-functions. The proof is incomplete.">
-<title>GRH Human-Readable Proof Project</title>
+<title>Ruida Di (邸睿达)</title>
+
 <style>
-body { font-family: Georgia, "Times New Roman", serif; line-height: 1.65; color: #222; background: #fff; margin: 0; }
-.container { max-width: 850px; margin: 60px auto; padding: 0 30px 60px; }
-header { margin-bottom: 36px; border-bottom: 1px solid #ddd; padding-bottom: 22px; }
-h1 { font-size: 2.05em; line-height: 1.3; font-weight: normal; margin: 15px 0 8px; }
-h2 { font-size: 1.45em; margin: 36px 0 15px; font-weight: normal; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-p { font-size: 1.05em; }
-a { color: #1656a3; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.meta, .format { color: #666; }
-.status { border-left: 2px solid #aaa; padding-left: 14px; }
-.volumes { list-style: none; padding: 0; margin: 0; }
-.volumes li { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 12px; margin-bottom: 13px; }
-.volume-label { color: #666; }
-.format { font-size: .85em; white-space: nowrap; }
-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd; color: #777; font-size: .9em; }
-@media(max-width:600px) { .container { margin: 30px auto; padding: 0 20px 40px; } h1 { font-size: 1.7em; } .volumes li { grid-template-columns: 1fr; gap: 1px; margin-bottom: 16px; } .volume-label { font-size: .9em; } }
+body {
+font-family: Georgia, "Times New Roman", serif;
+line-height: 1.65;
+color: #222;
+background: #ffffff;
+margin: 0;
+}
+
+.container {
+max-width: 850px;
+margin: 60px auto;
+padding: 0 30px 60px 30px;
+}
+
+header {
+margin-bottom: 45px;
+border-bottom: 1px solid #dddddd;
+padding-bottom: 22px;
+}
+
+h1 {
+font-size: 2.5em;
+margin: 0 0 10px 0;
+font-weight: normal;
+}
+
+h2 {
+font-size: 1.45em;
+margin-top: 42px;
+margin-bottom: 15px;
+font-weight: normal;
+border-bottom: 1px solid #eeeeee;
+padding-bottom: 6px;
+}
+
+p {
+font-size: 1.05em;
+}
+
+a {
+color: #1656a3;
+text-decoration: none;
+}
+
+a:hover {
+text-decoration: underline;
+}
+
+nav {
+margin-top: 15px;
+}
+
+nav a {
+margin-right: 20px;
+}
+
+.affiliation {
+color: #555;
+margin-top: 5px;
+line-height: 1.5;
+}
+
+.publication-list {
+margin: 0;
+padding-left: 30px;
+}
+
+.publication {
+margin-bottom: 8px;
+font-size: 1.05em;
+}
+
+.publication-title {
+font-weight: bold;
+font-size: 1.03em;
+}
+
+.publication-authors {
+margin-top: 3px;
+}
+
+.publication-info {
+margin-top: 3px;
+}
+
+.publication-links {
+margin-top: 5px;
+}
+
+footer {
+margin-top: 60px;
+padding-top: 20px;
+border-top: 1px solid #dddddd;
+color: #777;
+font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+.container {
+margin-top: 30px;
+padding: 0 20px 40px 20px;
+}
+
+h1 {
+font-size: 2em;
+}
+}
+
+
+/* Compact academic timeline, seminar, and talk list */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 19px;
+  row-gap: 8px;
+}
+nav a {
+  margin-right: 0;
+}
+
+.academic-entry, .talk-entry {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  column-gap: 18px;
+  margin-bottom: 19px;
+}
+.entry-date {
+  color: #666;
+  font-size: 0.98em;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.entry-main {
+  min-width: 0;
+}
+.entry-heading {
+  font-size: 1.05em;
+  line-height: 1.5;
+}
+.entry-detail {
+  color: #555;
+  font-size: 0.98em;
+  margin-top: 2px;
+}
+.entry-detail a, .entry-heading a {
+  overflow-wrap: anywhere;
+}
+.seminar-name {
+  font-size: 1.05em;
+  margin-bottom: 4px;
+}
+.seminar-description {
+  margin-top: 4px;
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .academic-entry, .talk-entry {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+    margin-bottom: 20px;
+  }
+  .entry-date {
+    font-size: 0.92em;
+  }
+  nav {
+    column-gap: 16px;
+  }
+}
+
+
+/* Personal motto beside the name; stacks neatly on smaller screens. */
+.header-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.header-identity {
+  flex: 0 0 auto;
+}
+.header-quote {
+  flex: 1 1 345px;
+  max-width: 415px;
+  margin: 2px 0 0;
+  text-align: right;
+  line-height: 1.5;
+  color: #444;
+}
+.header-quote .quote-chinese {
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.025em;
+}
+.header-quote .quote-english {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  font-style: italic;
+}
+.header-quote cite {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.79rem;
+  font-style: normal;
+  color: #707070;
+}
+@media (max-width: 760px) {
+  .header-intro {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .header-quote {
+    flex: none;
+    max-width: 100%;
+    text-align: left;
+    margin: 0;
+  }
+}
+
 </style>
+
 </head>
+
 <body>
+
 <div class="container">
+
 <header>
-<a href="../">&larr; Back to homepage</a>
-<h1>GRH Human-Readable Proof Project (Ongoing)</h1>
-<div class="meta">The generalized Riemann hypothesis for Dirichlet <em>L</em>-functions</div>
-</header>
-<main>
-<section id="overview">
-<h2>Overview</h2>
-<p>This project aims to develop a complete, rigorous, and human-readable proof of the generalized Riemann hypothesis for Dirichlet <em>L</em>-functions. The current manuscripts represent work in progress and will be gradually revised, refined, and updated as the project develops.</p>
-<p class="status"><strong>Proof status: incomplete.</strong> The current manuscripts do not constitute a verified proof of GRH. Volume I describes the proposed reduction and states that the deduction remains conditional on verifying the arithmetic moment, theta-lift, and projection denominator estimates for the same rows and twists. The arguments are subject to further revision and verification.</p>
-</section>
-<section id="latest">
-<h2>Latest Edition</h2>
-<p><strong>Edition 1305</strong> &middot; 30 November 2026 &middot; 35 volumes &middot; 3,926 pages</p>
-<p><a href="v1305/Dirichlet-GRH-v1305.zip">Download all 35 volumes and LaTeX sources (ZIP)</a></p>
-<p>Volume I is the recommended starting point. It includes a guide to all thirty-five volumes and describes the proposed reduction and its proof status.</p>
-</section>
-<section id="previous-edition">
-<h2>Previous Editions</h2>
-<p><strong>Edition 930</strong> &middot; 27 November 2026 &middot; 27 volumes &middot; 2,846 pages</p>
-<p><a href="v930/Dirichlet-GRH-v930.zip">Download the archived Edition 930 (ZIP)</a></p>
-<p><strong>Edition 700</strong> &middot; 26 November 2026 &middot; 20 volumes</p>
-<p><a href="v700/Dirichlet-GRH-v700.zip">Download the archived Edition 700 (ZIP)</a></p>
-</section>
-<section id="further-simplification">
-<h2>Further Simplification</h2>
-<p>A parallel line of work within this project explores a further simplification of the approach to Dirichlet GRH. It remains a work in progress.</p>
-<p><strong>Version 1300</strong> &middot; 30 November 2026 &middot; 1,382 pages</p>
-<p><em>Toward a Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions</em></p>
-<p><a href="simplification/v1300.pdf">PDF manuscript</a></p>
-<p class="meta">Earlier versions: Version 653 &middot; 28 November 2026 &middot; 920 pages (<a href="simplification/v653.pdf">PDF</a> · <a href="simplification/v653.tex">LaTeX</a>); Version 555 (<a href="simplification/v555.pdf">PDF</a> · <a href="simplification/v555.tex">LaTeX</a>).</p>
-</section>
-<section id="volumes">
-<h2>Manuscripts</h2>
-<p>Edition 1305 · 35 volumes</p>
-<ul class="volumes">
-<li><span class="volume-label">Volume I</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">Dirichlet zeros, prime sums and the arithmetic reduction</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-I.tex">LaTeX</a>]</span> <span class="format">127 pp.</span></span></li>
-<li><span class="volume-label">Volume II</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-II.pdf">Period inequalities and local data on common fields</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-II.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-II.tex">LaTeX</a>]</span> <span class="format">157 pp.</span></span></li>
-<li><span class="volume-label">Volume III</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-III.pdf">Local conditions and the Selmer groups of twists</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-III.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-III.tex">LaTeX</a>]</span> <span class="format">123 pp.</span></span></li>
-<li><span class="volume-label">Volume IV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-IV.pdf">Trace extensions and cup products along Frobenius orbits</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IV.tex">LaTeX</a>]</span> <span class="format">87 pp.</span></span></li>
-<li><span class="volume-label">Volume V</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-V.pdf">Higher-rank local cohomology at spherical and ramified primes</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-V.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-V.tex">LaTeX</a>]</span> <span class="format">99 pp.</span></span></li>
-<li><span class="volume-label">Volume VI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-VI.pdf">Cyclotomic descent and relative strict orders</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VI.tex">LaTeX</a>]</span> <span class="format">111 pp.</span></span></li>
-<li><span class="volume-label">Volume VII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-VII.pdf">Class groups, special values and strict orders</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VII.tex">LaTeX</a>]</span> <span class="format">106 pp.</span></span></li>
-<li><span class="volume-label">Volume VIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-VIII.pdf">Marked Galois deformations and trace congruences</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VIII.tex">LaTeX</a>]</span> <span class="format">92 pp.</span></span></li>
-<li><span class="volume-label">Volume IX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-IX.pdf">Cuspidal families, auxiliary fields and integral trace quotients</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IX.tex">LaTeX</a>]</span> <span class="format">115 pp.</span></span></li>
-<li><span class="volume-label">Volume X</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-X.pdf">Selmer descent and Hecke support at prescribed weights</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-X.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-X.tex">LaTeX</a>]</span> <span class="format">92 pp.</span></span></li>
-<li><span class="volume-label">Volume XI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XI.pdf">Frobenius traces and symplectic deformation multiplicities</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XI.tex">LaTeX</a>]</span> <span class="format">117 pp.</span></span></li>
-<li><span class="volume-label">Volume XII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XII.pdf">Projected torus periods and local Frobenius tests</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XII.tex">LaTeX</a>]</span> <span class="format">89 pp.</span></span></li>
-<li><span class="volume-label">Volume XIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XIII.pdf">Integral projections, congruence modules and Selmer bounds</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIII.tex">LaTeX</a>]</span> <span class="format">118 pp.</span></span></li>
-<li><span class="volume-label">Volume XIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XIV.pdf">Strict cohomology at exceptional weights</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIV.tex">LaTeX</a>]</span> <span class="format">119 pp.</span></span></li>
-<li><span class="volume-label">Volume XV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XV.pdf">Cuspidal companions and ordinary Hecke fibers</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XV.tex">LaTeX</a>]</span> <span class="format">96 pp.</span></span></li>
-<li><span class="volume-label">Volume XVI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XVI.pdf">CM theta derivatives and Frobenius translates</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVI.tex">LaTeX</a>]</span> <span class="format">137 pp.</span></span></li>
-<li><span class="volume-label">Volume XVII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XVII.pdf">Unitary branching, seesaw and the global theta chain</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVII.tex">LaTeX</a>]</span> <span class="format">100 pp.</span></span></li>
-<li><span class="volume-label">Volume XVIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XVIII.pdf">Terminal Hecke operators and first occurrence</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVIII.tex">LaTeX</a>]</span> <span class="format">141 pp.</span></span></li>
-<li><span class="volume-label">Volume XIX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XIX.pdf">Definite periods and the first two theta exchanges</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIX.tex">LaTeX</a>]</span> <span class="format">82 pp.</span></span></li>
-<li><span class="volume-label">Volume XX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XX.pdf">The third theta exchange</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XX.tex">LaTeX</a>]</span> <span class="format">98 pp.</span></span></li>
-<li><span class="volume-label">Volume XXI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXI.pdf">Integral theta projections and critical torus periods</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXI.tex">LaTeX</a>]</span> <span class="format">136 pp.</span></span></li>
-<li><span class="volume-label">Volume XXII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXII.pdf">Terminal period lattices, divisors and archimedean norms</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXII.tex">LaTeX</a>]</span> <span class="format">95 pp.</span></span></li>
-<li><span class="volume-label">Volume XXIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXIII.pdf">Bessel integrals, unfolding and terminal restrictions</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIII.tex">LaTeX</a>]</span> <span class="format">105 pp.</span></span></li>
-<li><span class="volume-label">Volume XXIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXIV.pdf">Terminal characters, measures and period normalizations</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIV.tex">LaTeX</a>]</span> <span class="format">145 pp.</span></span></li>
-<li><span class="volume-label">Volume XXV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXV.pdf">Local measures, marked lattices and Hecke factors</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXV.tex">LaTeX</a>]</span> <span class="format">98 pp.</span></span></li>
-<li><span class="volume-label">Volume XXVI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXVI.pdf">Real theta norms and relative matrix coefficients</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVI.tex">LaTeX</a>]</span> <span class="format">92 pp.</span></span></li>
-<li><span class="volume-label">Volume XXVII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXVII.pdf">Rational flags, mass formulas and marked traces</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVII.tex">LaTeX</a>]</span> <span class="format">108 pp.</span></span></li>
-<li><span class="volume-label">Volume XXVIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXVIII.pdf">Terminal frequencies and signed orbital integrals</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVIII.tex">LaTeX</a>]</span> <span class="format">130 pp.</span></span></li>
-<li><span class="volume-label">Volume XXIX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXIX.pdf">Integral coefficient lattices and branching periods</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIX.tex">LaTeX</a>]</span> <span class="format">121 pp.</span></span></li>
-<li><span class="volume-label">Volume XXX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXX.pdf">Signed theta columns and terminal covectors</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXX.tex">LaTeX</a>]</span> <span class="format">108 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXI.pdf">Rational flags and the second moment of Bessel periods</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXI.tex">LaTeX</a>]</span> <span class="format">141 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXII.pdf">Local Bessel periods and relative Gram transforms</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXII.tex">LaTeX</a>]</span> <span class="format">93 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIII.pdf">Local transforms in the rational frequency sum</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIII.tex">LaTeX</a>]</span> <span class="format">91 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.pdf">Theta Gram operators and the arithmetic reference period</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.tex">LaTeX</a>]</span> <span class="format">131 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.pdf">Short integral forms and the terminal determinant</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.tex">LaTeX</a>]</span> <span class="format">126 pp.</span></span></li>
-</ul>
-</section>
-<section id="feedback">
-<h2>Feedback</h2>
-<p><a href="mailto:drdmath@amss.ac.cn">drdmath@amss.ac.cn</a></p>
-</section>
-</main>
-<footer>Last updated: 30 November 2026</footer>
+
+<div class="header-intro">
+  <div class="header-identity">
+    <h1>Ruida Di (邸睿达)</h1>
+    <div class="affiliation">
+      Postdoctoral Researcher<br>
+      Morningside Center of Mathematics<br>
+      Chinese Academy of Sciences
+    </div>
+  </div>
+  <blockquote class="header-quote" aria-label="Personal motto">
+    <div class="quote-chinese" lang="zh-CN">飘风不终朝，骤雨不终日。</div>
+    <cite lang="zh-CN">—— 老子《道德经》第二十三章</cite>
+    <div class="quote-english" lang="en">No gale lasts all morning; no downpour lasts all day.</div>
+    <cite lang="en">— Laozi, <em>Tao Te Ching</em>, Chapter 23</cite>
+  </blockquote>
 </div>
+
+<nav aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#research">Research</a>
+<a href="#background">Background</a>
+<a href="#publications">Publications</a>
+<a href="#projects">Projects</a>
+<a href="#seminar">Seminar</a>
+<a href="#talks">Talks</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section id="about">
+
+<h2>About</h2>
+
+<p>
+I am currently a postdoctoral researcher at the Morningside Center of Mathematics,
+Chinese Academy of Sciences. My postdoctoral mentor is Professor
+<a href="https://www.mcm.ac.cn/people/members/yt/202601/t20260122_1146385.html" target="_blank" rel="noopener noreferrer">Ye Tian</a>.
+</p>
+
+<p>
+I received my Ph.D. from Leibniz University Hannover in 2024, advised by Professor
+<a href="https://ziyangjeremygao.github.io/" target="_blank" rel="noopener noreferrer">Ziyang Gao</a>.
+</p>
+
+</section>
+
+<section id="research">
+
+<h2>Research Interests</h2>
+
+<p>
+My research interests are in number theory, Diophantine geometry, Arakelov geometry, homogeneous dynamics, automorphic forms, and <em>L</em>-functions.
+</p>
+
+<p>
+I am particularly interested in abelian varieties, Shimura varieties, and algebraic groups.
+</p>
+
+<p>
+I work on problems concerning rational points, unlikely intersections, and equidistribution.
+</p>
+
+</section>
+
+<section id="background">
+
+<h2>Academic Background</h2>
+
+<div class="academic-entry">
+  <div class="entry-date">2024–present</div>
+  <div class="entry-main">
+    <div class="entry-heading">Postdoctoral Researcher, Morningside Center of Mathematics, Chinese Academy of Sciences, Beijing</div>
+    <div class="entry-detail">Postdoctoral mentor: <a href="https://www.mcm.ac.cn/people/members/yt/202601/t20260122_1146385.html" target="_blank" rel="noopener noreferrer">Ye Tian</a>. Research in number theory, arithmetic geometry, and homogeneous dynamics.</div>
+  </div>
+</div>
+
+<div class="academic-entry">
+  <div class="entry-date">2021–2024</div>
+  <div class="entry-main">
+    <div class="entry-heading">Ph.D. (Dr. rer. nat.), Leibniz University Hannover, Germany</div>
+    <div class="entry-detail">Advisor: <a href="https://ziyangjeremygao.github.io/" target="_blank" rel="noopener noreferrer">Ziyang Gao</a>. Dissertation: <a href="https://doi.org/10.15488/17842" target="_blank" rel="noopener noreferrer"><em>Uniform Bogomolov Conjecture for Tori</em></a>, concerning Diophantine geometry, height theory, and equidistribution.</div>
+  </div>
+</div>
+
+<div class="academic-entry">
+  <div class="entry-date">2018–2021</div>
+  <div class="entry-main">
+    <div class="entry-heading">Master's degree in Fundamental Mathematics, Sorbonne University, Paris, France</div>
+    <div class="entry-detail">Research in number theory and Diophantine geometry. Later worked with <a href="https://ziyangjeremygao.github.io/" target="_blank" rel="noopener noreferrer">Ziyang Gao</a>.</div>
+  </div>
+</div>
+
+<div class="academic-entry">
+  <div class="entry-date">2015–2018</div>
+  <div class="entry-main">
+    <div class="entry-heading">Master's degree in Mathematics, Peking University, Beijing, China</div>
+    <div class="entry-detail">Advisor: <a href="https://tian.bicmr.pku.edu.cn/index.htm" target="_blank" rel="noopener noreferrer">Gang Tian</a>. Research in geometric analysis, focusing on the Kähler–Ricci flow.</div>
+  </div>
+</div>
+
+<div class="academic-entry">
+  <div class="entry-date">2011–2015</div>
+  <div class="entry-main">
+    <div class="entry-heading">B.S. in Mathematics, Peking University, Beijing, China</div>
+    <div class="entry-detail">Undergraduate research on computations of homotopy groups of spheres with Houhong Fan, and on modular forms with Qingchun Tian.</div>
+  </div>
+</div>
+
+</section>
+
+<section id="publications">
+
+<h2>Publications</h2>
+
+<ol class="publication-list">
+<li class="publication">
+Covering Projective Height Balls by Subspaces in Rigid Adelic Spaces, 2026,
+<a href="https://arxiv.org/abs/2609.00988" target="_blank" rel="noopener noreferrer">arXiv 2609.00988</a>
+(jointly with <a href="https://sites.google.com/view/runjiehu/home" target="_blank" rel="noopener noreferrer">Runjie Hu</a>)
+</li>
+
+<li class="publication">
+Effective Joint Equidistribution of Subspaces of Bounded Height in Rigid Adelic Spaces, 2026,
+<a href="https://arxiv.org/abs/2608.30608" target="_blank" rel="noopener noreferrer">arXiv 2608.30608</a>
+</li>
+
+<li class="publication">
+A necessary condition for liftings of positive characteristic varieties with finite fundamental groups,
+<a href="https://doi.org/10.1007/s00209-026-04072-x" target="_blank" rel="noopener noreferrer"><em>Math. Z.</em></a>
+<strong>313</strong>, 50 (2026)
+(jointly with <a href="https://sites.google.com/view/runjiehu/home" target="_blank" rel="noopener noreferrer">Runjie Hu</a>, <a href="https://sites.google.com/view/siqing-zhang/home" target="_blank" rel="noopener noreferrer">Siqing Zhang</a>),
+<a href="https://arxiv.org/abs/2506.07914" target="_blank" rel="noopener noreferrer">arXiv 2506.07914</a>
+(written in 2025)
+</li>
+
+<li class="publication">
+Uniform Bogomolov conjecture for algebraic tori,
+<a href="https://doi.org/10.1016/j.jalgebra.2026.05.030" target="_blank" rel="noopener noreferrer"><em>J. Algebra</em></a>
+<strong>707</strong>, 178–205 (2026),
+<a href="https://arxiv.org/abs/2311.15763" target="_blank" rel="noopener noreferrer">arXiv 2311.15763</a>
+(written in 2024)
+</li>
+</ol>
+
+</section>
+
+<section id="projects">
+
+<h2>Ongoing Projects</h2>
+
+<div class="entry-heading"><strong><a href="grh/">GRH Human-Readable Proof Project (Ongoing)</a></strong></div>
+
+<p>This project aims to develop a complete, rigorous, and human-readable proof of the generalized Riemann hypothesis for Dirichlet <em>L</em>-functions. The current manuscripts represent work in progress and will be gradually revised, refined, and updated as the project develops.</p>
+
+<div class="entry-detail">Latest edition: v1305 (November 30, 2026).</div>
+<div class="publication-links">
+<a href="grh/">Project Page</a> &middot;
+<a href="grh/v1305/Dirichlet-GRH-v1305.zip">PDF &amp; LaTeX</a>
+</div>
+
+</section>
+
+<section id="seminar">
+
+<h2>Seminar Organization</h2>
+
+<div class="seminar-name">
+<a href="https://www.mcm.ac.cn/events/seminars/202609/t20260918_1200857.html" target="_blank" rel="noopener noreferrer">Equidistribution, Ergodic Theory and L-functions Seminar</a>
+</div>
+<div class="entry-detail">Organizer · Morningside Center of Mathematics, Chinese Academy of Sciences · Since September 2026</div>
+<p class="seminar-description">A reading and research seminar on homogeneous dynamics, the equidistribution of arithmetic orbits, relative trace formulas, and their connections to automorphic <em>L</em>-functions.</p>
+
+</section>
+
+<section id="talks">
+
+<h2>Selected Talks</h2>
+
+<!-- Westlake Online Math Forum, November 11, 2026; official event announcement. -->
+<div class="talk-entry">
+  <div class="entry-date">Nov. 11, 2026</div>
+  <div class="entry-main">
+    <div class="entry-heading"><a href="https://its.westlake.edu.cn/info/1197/4313.htm" target="_blank" rel="noopener noreferrer"><em>Heights, Positions, and Shapes of Rational Subspaces over Number Fields</em></a></div>
+    <div class="entry-detail">Westlake Online Math Forum, Westlake University, Hangzhou, China.</div>
+  </div>
+</div>
+
+<div class="talk-entry">
+  <div class="entry-date">Oct. 20, 2026</div>
+  <div class="entry-main">
+    <div class="entry-heading"><a href="https://math.xjtu.edu.cn/info/1089/15133.htm" target="_blank" rel="noopener noreferrer"><em>Heights, Positions, and Shapes of Rational Subspaces over Number Fields</em></a></div>
+    <div class="entry-detail">Xi'an Jiaotong University, Xi'an, China.</div>
+  </div>
+</div>
+
+<div class="talk-entry">
+  <div class="entry-date">Nov. 4, 2024</div>
+  <div class="entry-main">
+    <div class="entry-heading"><a href="https://qzc.tsinghua.edu.cn/en/info/1122/4120.htm" target="_blank" rel="noopener noreferrer"><em>Uniform Bogomolov Conjecture for Algebraic Tori</em></a></div>
+    <div class="entry-detail">BIMSA–YMSC Tsinghua Number Theory Seminar, Tsinghua University, Beijing, China.</div>
+  </div>
+</div>
+
+<div class="talk-entry">
+  <div class="entry-date">Nov. 9, 2023</div>
+  <div class="entry-main">
+    <div class="entry-heading"><em>Uniform Bogomolov Conjecture for Algebraic Tori</em></div>
+    <div class="entry-detail">Institut Fourier, Université Grenoble Alpes, Grenoble, France.</div>
+  </div>
+</div>
+
+<div class="talk-entry">
+  <div class="entry-date">Nov. 7, 2023</div>
+  <div class="entry-main">
+    <div class="entry-heading"><em>Uniform Bogomolov Conjecture for Algebraic Tori</em></div>
+    <div class="entry-detail">Laboratoire de Mathématiques Blaise Pascal, Université Clermont Auvergne, Clermont-Ferrand, France.</div>
+  </div>
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>
+Email: <a href="mailto:drdmath@amss.ac.cn">drdmath@amss.ac.cn</a><br>
+<a href="mailto:drd@pku.edu.cn">drd@pku.edu.cn</a>
+</p>
+
+</section>
+
+<footer>
+Last updated: November 2026
+</footer>
+
+</div>
+
 </body>
 </html>

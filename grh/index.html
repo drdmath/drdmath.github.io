@@ -20,6 +20,79 @@ a:hover { text-decoration: underline; }
 .volumes li { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 12px; margin-bottom: 13px; }
 .volume-label { color: #666; }
 .format { font-size: .85em; white-space: nowrap; }
+
+.progress-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+.progress-route {
+  background: #f5f7f9;
+  border: 1px solid #e5e9ed;
+  padding: 13px 15px;
+}
+.progress-route strong { display: block; margin-bottom: 5px; }
+.progress-route p { margin: 0; font-size: .96em; }
+.progress-table-wrap { overflow-x: auto; margin: 14px 0 8px; }
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .94em;
+  line-height: 1.45;
+}
+.progress-table th {
+  text-align: left;
+  border-bottom: 1px solid #999;
+  padding: 8px 7px;
+}
+.progress-table td {
+  border-bottom: 1px solid #e8e8e8;
+  padding: 7px;
+  vertical-align: top;
+}
+.progress-table th:first-child,
+.progress-table td:first-child { width: 44px; text-align: center; }
+.progress-table th:nth-child(2),
+.progress-table th:nth-child(3) { width: 145px; }
+.progress-table tr.final-row { background: #f2f4f6; font-weight: bold; }
+.progress-status {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: .88em;
+  white-space: nowrap;
+}
+.progress-status.written { color: #326c4d; background: #e8f1eb; }
+.progress-status.partial { color: #8a5a17; background: #f7efdf; }
+.progress-status.further { color: #356b91; background: #e8f0f6; }
+.progress-status.open { color: #934b4b; background: #f5e9e9; }
+.progress-legend { color: #666; font-size: .9em; margin-top: 8px; }
+.blocker-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+}
+.blocker-table th, .blocker-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 7px;
+  border-bottom: 1px solid #e8e8e8;
+}
+.blocker-table th { width: 155px; font-weight: bold; }
+.progress-note {
+  border-left: 2px solid #b9c2cb;
+  padding-left: 12px;
+  color: #555;
+  font-size: .94em;
+}
+.progress-download { margin-top: 16px; }
+@media(max-width:600px) {
+  .progress-summary { grid-template-columns: 1fr; }
+  .progress-table { min-width: 590px; }
+  .blocker-table th { width: 125px; }
+}
+
 footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd; color: #777; font-size: .9em; }
 @media(max-width:600px) { .container { margin: 30px auto; padding: 0 20px 40px; } h1 { font-size: 1.7em; } .volumes li { grid-template-columns: 1fr; gap: 1px; margin-bottom: 16px; } .volume-label { font-size: .9em; } }
 </style>
@@ -37,10 +110,59 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd; color:
 <p>This project aims to develop a complete, rigorous, and human-readable proof of the generalized Riemann hypothesis for Dirichlet <em>L</em>-functions. The current manuscripts represent work in progress and will be gradually revised, refined, and updated as the project develops.</p>
 <p class="status"><strong>Proof status: incomplete.</strong> The current manuscripts do not constitute a verified proof of GRH. Volume I describes the proposed reduction and states that the deduction remains conditional on verifying the arithmetic moment, theta-lift, and projection denominator estimates for the same rows and twists. The arguments are subject to further revision and verification.</p>
 </section>
+
+<section id="progress">
+<h2>Current Progress</h2>
+<p class="meta">Progress at a glance · 30 November 2026</p>
+<p><strong>The compressed route appears further along in the final argument.</strong> Both routes have substantial foundations. Neither has established a complete, unconditional proof.</p>
+
+<div class="progress-summary">
+  <div class="progress-route">
+    <strong>Original Lean route</strong>
+    <p>Broader arithmetic and lattice development. Several major estimates still need to be closed.</p>
+  </div>
+  <div class="progress-route">
+    <strong>Claude compressed Lean route</strong>
+    <p>A more developed candidate final argument, especially for periods and determinants.</p>
+  </div>
+</div>
+
+<h3>The 11 checkpoints</h3>
+<div class="progress-table-wrap">
+<table class="progress-table">
+<thead>
+<tr><th>#</th><th>Checkpoint</th><th>Original Lean</th><th>Compressed Lean</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Analytic reduction to GRH</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr><tr><td>2</td><td>Prime sums and explicit formula</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr><tr><td>3</td><td>Auxiliary quadratic characters</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr><tr><td>4</td><td>Fields, weights and auxiliary primes</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr><tr><td>5</td><td>Local Galois cohomology</td><td><span class="progress-status partial">Partial</span></td><td><span class="progress-status partial">Partial</span></td></tr><tr><td>6</td><td>Uniform global cohomology bound</td><td><span class="progress-status open">Open</span></td><td><span class="progress-status partial">Partial</span></td></tr><tr><td>7</td><td>Theta lifts and local periods</td><td><span class="progress-status partial">Partial</span></td><td><span class="progress-status partial">Partial</span></td></tr><tr><td>8</td><td>Moments and short-row rank control</td><td><span class="progress-status partial">Partial</span></td><td><span class="progress-status further">Further along</span></td></tr><tr><td>9</td><td>Theta-period and Gram upper bounds</td><td><span class="progress-status open">Open</span></td><td><span class="progress-status further">Further along</span></td></tr><tr><td>10</td><td>Integral pairing and inverse determinants</td><td><span class="progress-status open">Open</span></td><td><span class="progress-status further">Further along</span></td></tr><tr class="final-row"><td>11</td><td>All estimates together: final closure</td><td><span class="progress-status open">Open</span></td><td><span class="progress-status open">Open</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="progress-legend"><strong>Written</strong>: an argument is present in the manuscript. <strong>Partial</strong> / <strong>Further along</strong>: dependencies remain. <strong>Open</strong>: a major gap remains. These are progress labels, not proof certificates.</p>
+
+<h3>What still blocks completion?</h3>
+<table class="blocker-table">
+<tbody>
+<tr><th scope="row">Uniform bounds</th><td>Control the cohomology contribution throughout the required family.</td></tr>
+<tr><th scope="row">Period and pairing</th><td>Complete the upper and lower estimates for the actual arithmetic objects.</td></tr>
+<tr><th scope="row">Final fit</th><td>Make every required estimate work for the same fields, rows and twists.</td></tr>
+</tbody>
+</table>
+
+<h3>How the two routes compare</h3>
+<p>The original route has more structural groundwork left to turn into the required estimates. The compressed route has a clearer candidate finish, especially at checkpoints 8–10. Its remaining issue is substantial: the pieces must work together before GRH follows.</p>
+
+<p class="progress-note"><strong>Key anchors.</strong> Original route: Volumes I, II, VI and XXXV, including the common integral basis and saturated terminal-lattice volume identity. Compressed route: Theorem 835.30, Corollary 835.33 and Propositions 835.34–835.36.</p>
+<p class="progress-note"><strong>Proof status.</strong> The original route labels its main theorem incomplete; the compressed route explicitly leaves simultaneous realization of the required arithmetic estimates open. These assessments do not certify every intermediate proof.</p>
+
+
+</section>
+
+
 <section id="latest">
 <h2>Latest Edition</h2>
 <p><strong>Edition 1305</strong> &middot; 30 November 2026 &middot; 35 volumes &middot; 3,926 pages</p>
-<p><a href="v1305/Dirichlet-GRH-v1305.zip">Download all 35 volumes and LaTeX sources (ZIP)</a></p>
+<p><a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">Read Volume I (PDF)</a> &middot; <a href="v1305/Dirichlet-GRH-v1305.zip">Download all 35 volumes and LaTeX sources (ZIP)</a></p>
 <p>Volume I is the recommended starting point. It includes a guide to all thirty-five volumes and describes the proposed reduction and its proof status.</p>
 </section>
 <section id="previous-edition">

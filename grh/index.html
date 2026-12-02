@@ -66,6 +66,27 @@ a:hover { text-decoration: underline; }
 .manuscript-card { margin: 14px 0; }
 .manuscript-card h3 { margin-top: 0; }
 .manuscript-links { margin-top: 10px !important; }
+
+.complete-volumes {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.complete-volumes li {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #ededed;
+  font-size: .96em;
+}
+.complete-volume-label { color: #666; white-space: nowrap; }
+.complete-volume-links { white-space: nowrap; font-size: .9em; }
+.complete-volume-pages { color: #777; font-size: .88em; white-space: nowrap; }
+@media(max-width:600px) {
+  .complete-volumes li { grid-template-columns: 1fr; gap: 1px; }
+}
+
 .section-nav {
   display: flex;
   flex-wrap: wrap;
@@ -119,6 +140,7 @@ footer {
 <span class="nav-current" aria-current="page">Overview</span>
 <a href="progress.html">Current Progress</a>
 <a href="index.html#current-manuscripts">Current Manuscripts</a>
+<a href="index.html#complete-volume">Complete Volume</a>
 <a href="index.html#feedback">Feedback</a>
 </nav>
 <main>
@@ -145,6 +167,49 @@ footer {
 <p class="manuscript-links"><a href="simplification/v1339.pdf">Read the complete manuscript (PDF)</a></p>
 </div>
 </section>
+
+<section id="complete-volume">
+<h2>Complete Volume</h2>
+<p>The complete 35-volume original reconstruction, v1326. Each volume is available in PDF and LaTeX format.</p>
+<ul class="complete-volumes">
+<li><span class="complete-volume-label">Volume I</span><span class="complete-volume-main">Dirichlet zeros, prime sums and the arithmetic reduction <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-I.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-I.tex">TeX</a>]</span> <span class="complete-volume-pages">130 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume II</span><span class="complete-volume-main">Period inequalities and local data on common fields <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-II.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-II.tex">TeX</a>]</span> <span class="complete-volume-pages">174 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume III</span><span class="complete-volume-main">Local conditions and the Selmer groups of twists <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-III.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-III.tex">TeX</a>]</span> <span class="complete-volume-pages">125 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume IV</span><span class="complete-volume-main">Trace extensions and cup products along Frobenius orbits <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-IV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-IV.tex">TeX</a>]</span> <span class="complete-volume-pages">87 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume V</span><span class="complete-volume-main">Higher-rank local cohomology at spherical and ramified primes <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-V.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-V.tex">TeX</a>]</span> <span class="complete-volume-pages">102 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume VI</span><span class="complete-volume-main">Cyclotomic descent and relative strict orders <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-VI.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-VI.tex">TeX</a>]</span> <span class="complete-volume-pages">111 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume VII</span><span class="complete-volume-main">Class groups, special values and strict orders <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-VII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-VII.tex">TeX</a>]</span> <span class="complete-volume-pages">106 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume VIII</span><span class="complete-volume-main">Marked Galois deformations and trace congruences <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-VIII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-VIII.tex">TeX</a>]</span> <span class="complete-volume-pages">92 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume IX</span><span class="complete-volume-main">Cuspidal families, auxiliary fields and integral trace quotients <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-IX.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-IX.tex">TeX</a>]</span> <span class="complete-volume-pages">115 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume X</span><span class="complete-volume-main">Selmer descent and Hecke support at prescribed weights <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-X.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-X.tex">TeX</a>]</span> <span class="complete-volume-pages">92 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XI</span><span class="complete-volume-main">Frobenius traces and symplectic deformation multiplicities <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XI.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XI.tex">TeX</a>]</span> <span class="complete-volume-pages">117 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XII</span><span class="complete-volume-main">Projected torus periods and local Frobenius tests <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XII.tex">TeX</a>]</span> <span class="complete-volume-pages">89 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XIII</span><span class="complete-volume-main">Integral projections, congruence modules and Selmer bounds <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XIII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XIII.tex">TeX</a>]</span> <span class="complete-volume-pages">131 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XIV</span><span class="complete-volume-main">Strict cohomology at exceptional weights <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XIV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XIV.tex">TeX</a>]</span> <span class="complete-volume-pages">119 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XV</span><span class="complete-volume-main">Cuspidal companions and ordinary Hecke fibers <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XV.tex">TeX</a>]</span> <span class="complete-volume-pages">96 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XVI</span><span class="complete-volume-main">CM theta derivatives and Frobenius translates <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XVI.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XVI.tex">TeX</a>]</span> <span class="complete-volume-pages">137 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XVII</span><span class="complete-volume-main">Unitary branching, seesaw and the global theta chain <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XVII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XVII.tex">TeX</a>]</span> <span class="complete-volume-pages">100 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XVIII</span><span class="complete-volume-main">Terminal Hecke operators and first occurrence <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XVIII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XVIII.tex">TeX</a>]</span> <span class="complete-volume-pages">154 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XIX</span><span class="complete-volume-main">Definite periods and the first two theta exchanges <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XIX.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XIX.tex">TeX</a>]</span> <span class="complete-volume-pages">82 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XX</span><span class="complete-volume-main">The third theta exchange <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XX.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XX.tex">TeX</a>]</span> <span class="complete-volume-pages">102 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXI</span><span class="complete-volume-main">Integral theta projections and critical torus periods <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXI.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXI.tex">TeX</a>]</span> <span class="complete-volume-pages">144 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXII</span><span class="complete-volume-main">Terminal period lattices, divisors and archimedean norms <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXII.tex">TeX</a>]</span> <span class="complete-volume-pages">95 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXIII</span><span class="complete-volume-main">Bessel integrals, unfolding and terminal restrictions <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXIII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXIII.tex">TeX</a>]</span> <span class="complete-volume-pages">105 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXIV</span><span class="complete-volume-main">Terminal characters, measures and period normalizations <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXIV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXIV.tex">TeX</a>]</span> <span class="complete-volume-pages">145 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXV</span><span class="complete-volume-main">Local measures, marked lattices and Hecke factors <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXV.tex">TeX</a>]</span> <span class="complete-volume-pages">98 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXVI</span><span class="complete-volume-main">Real theta norms and relative matrix coefficients <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXVI.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXVI.tex">TeX</a>]</span> <span class="complete-volume-pages">92 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXVII</span><span class="complete-volume-main">Rational flags, mass formulas and marked traces <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXVII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXVII.tex">TeX</a>]</span> <span class="complete-volume-pages">108 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXVIII</span><span class="complete-volume-main">Terminal frequencies and signed orbital integrals <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXVIII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXVIII.tex">TeX</a>]</span> <span class="complete-volume-pages">130 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXIX</span><span class="complete-volume-main">Integral coefficient lattices and branching periods <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXIX.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXIX.tex">TeX</a>]</span> <span class="complete-volume-pages">121 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXX</span><span class="complete-volume-main">Signed theta columns and terminal covectors <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXX.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXX.tex">TeX</a>]</span> <span class="complete-volume-pages">108 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXXI</span><span class="complete-volume-main">Rational flags and the second moment of Bessel periods <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXI.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXI.tex">TeX</a>]</span> <span class="complete-volume-pages">141 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXXII</span><span class="complete-volume-main">Local Bessel periods and relative Gram transforms <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXII.tex">TeX</a>]</span> <span class="complete-volume-pages">93 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXXIII</span><span class="complete-volume-main">Local transforms in the rational frequency sum <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXIII.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXIII.tex">TeX</a>]</span> <span class="complete-volume-pages">91 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXXIV</span><span class="complete-volume-main">Theta Gram operators and the arithmetic reference period <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXIV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXIV.tex">TeX</a>]</span> <span class="complete-volume-pages">141 pp.</span></span></li>
+<li><span class="complete-volume-label">Volume XXXV</span><span class="complete-volume-main">Short integral forms and the terminal determinant <span class="complete-volume-links">[<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXV.pdf">PDF</a>] [<a href="v1326/Dirichlet-GRH-v1326-Volume-XXXV.tex">TeX</a>]</span> <span class="complete-volume-pages">126 pp.</span></span></li>
+</ul>
+</section>
+
 <section id="feedback">
 <h2>Feedback</h2>
 <p><a href="mailto:drdmath@amss.ac.cn">drdmath@amss.ac.cn</a></p>

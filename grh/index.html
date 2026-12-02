@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An ongoing human-readable proof project on the generalized Riemann hypothesis for Dirichlet L-functions. Two complementary reconstructions are under mathematical audit; neither is independently verified.">
+<meta name="description" content="An ongoing human-readable proof project on the generalized Riemann hypothesis for Dirichlet L-functions.">
 <title>GRH Human-Readable Proof Project</title>
 <style>
 :root { color-scheme: light; }
@@ -66,13 +66,19 @@ a:hover { text-decoration: underline; }
 .manuscript-card { margin: 14px 0; }
 .manuscript-card h3 { margin-top: 0; }
 .manuscript-links { margin-top: 10px !important; }
-.volumes { list-style: none; padding: 0; margin: 0; }
-.volumes li {
-  display: grid; grid-template-columns: 115px minmax(0, 1fr);
-  gap: 12px; margin-bottom: 13px;
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  margin: 20px 0 30px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: .94em;
 }
-.volume-label { color: #666; }
-.format { font-size: .85em; white-space: nowrap; }
+.section-nav a { white-space: nowrap; }
+@media(max-width:600px) {
+  .section-nav { gap: 8px 15px; margin-top: 16px; }
+}
 footer {
   margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd;
   color: #777; font-size: .9em;
@@ -80,164 +86,50 @@ footer {
 @media(max-width:600px) {
   .container { margin: 30px auto; padding: 0 20px 40px; }
   h1 { font-size: 1.7em; }
-  .progress-summary { grid-template-columns: 1fr; }
-  .volumes li { grid-template-columns: 1fr; gap: 1px; margin-bottom: 16px; }
-  .volume-label { font-size: .9em; }
+  .progress-summary { grid-template-columns: 1fr; }}
+
+
+.nav-current { color: #555; font-weight: bold; white-space: nowrap; }
+.page-intro { margin: 18px 0 30px; color: #555; }
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 20px 0 30px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: .95em;
+}
+.section-nav a, .section-nav span { white-space: nowrap; }
+.nav-current { color: #555; font-weight: bold; }
+@media(max-width:600px) {
+  .section-nav { gap: 8px 15px; }
 }
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<a href="../">&larr; Back to homepage</a>
+<a href="../">&larr; Back to personal homepage</a>
 <h1>GRH Human-Readable Proof Project (Ongoing)</h1>
 <div class="meta">The generalized Riemann hypothesis for Dirichlet <em>L</em>-functions</div>
 </header>
-
+<nav class="section-nav" aria-label="Project sections">
+<span class="nav-current" aria-current="page">Overview</span>
+<a href="progress.html">Current Progress</a>
+<a href="index.html#current-manuscripts">Current Manuscripts</a>
+<a href="index.html#feedback">Feedback</a>
+</nav>
 <main>
 <section id="overview">
 <h2>Overview</h2>
-<p>This project aims to develop a complete, rigorous, and human-readable proof of the generalized Riemann hypothesis for Dirichlet <em>L</em>-functions. The project currently contains two complementary reconstructions, together with a separate line of further simplification. The manuscripts are research drafts and will be revised as the arguments are audited.</p>
+<p>This project aims to develop a complete, rigorous, and human-readable proof of the generalized Riemann hypothesis for Dirichlet <em>L</em>-functions. The project currently presents two complementary reconstructions of the Dirichlet Generalized Riemann Hypothesis: an original full-length reconstruction and a compact reconstruction. The manuscripts are research drafts and will be gradually revised, refined, and updated as the project develops.</p>
 <p class="status"><strong>Research status — 2 December 2026: candidate closure in both reconstructions; mathematical closure and independent verification have not been established.</strong> The original reconstruction v1326 states an unconditional Main Theorem in Volume I. The compact reconstruction v1339 retains a conditional Theorem 2.12, while later results provide a candidate route for discharging its hypotheses. Neither presentation has yet been independently verified. This status statement is an assessment of the current manuscripts, not a proof certificate.</p>
 </section>
-
-<section id="progress">
-<h2>Current Progress</h2>
-<p class="meta">Technical progress snapshot &middot; 2 December 2026</p>
-<p>Both manuscripts now contain a candidate route from the principal arithmetic estimates to Dirichlet GRH. The original route gives an explicit unconditional final presentation; the compact route offers a substantially shorter reconstruction and a later chain of results intended to discharge the conditions in its main deduction. The remaining work is now concentrated on auditing the arithmetic comparison estimates and their compatibility.</p>
-
-<div class="progress-summary">
-  <div class="progress-route">
-    <strong>v1326 &mdash; Original Lean reconstruction</strong>
-    <p>35 volumes &middot; 3,999 pages (guide) &middot; 157 sections</p>
-    <p>Fixed quadratic twist and first-node norm comparison. Volume I states an unconditional Main Theorem; the final comparison and its uniformity require priority audit.</p>
-  </div>
-  <div class="progress-route">
-    <strong>v1339 &mdash; Compact Lean reconstruction</strong>
-    <p>1,437 pages &middot; 835 numbered sections</p>
-    <p>Matched direct and reciprocal Gram determinants at a selected endpoint. Theorem 2.12 is conditional; later results offer a candidate route to discharge its hypotheses.</p>
-  </div>
-</div>
-
-<h3>Comparison of the two routes</h3>
-<div class="route-table-wrap">
-<table class="route-table">
-<thead>
-<tr><th>Feature</th><th>v1326 &mdash; Original route</th><th>v1339 &mdash; Compact route</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Extent</th><td>35 volumes; 3,999 pages (guide); 157 sections</td><td>1,437 pages; 835 numbered sections</td></tr>
-<tr><th scope="row">Main argument</th><td>Fixed quadratic twist; first-node norm comparison</td><td>Matched direct and reciprocal Gram determinants at a selected endpoint</td></tr>
-<tr><th scope="row">Main theorem</th><td>Unconditional statement in Volume I</td><td>Target Conjecture 1.2; conditional Theorem 2.12</td></tr>
-<tr><th scope="row">Current assessment</th><td>Candidate closure written explicitly</td><td>Candidate closure by combining later results</td></tr>
-<tr><th scope="row">Independent verification</th><td>Not established</td><td>Not established</td></tr>
-</tbody>
-</table>
-</div>
-<p class="progress-note">The compact reconstruction has about 36% of the page count of v1326. Page count is not a measure of mathematical completeness, and the section counts are not directly comparable.</p>
-
-<h3>The eleven proof components</h3>
-<div class="progress-table-wrap">
-<table class="progress-table">
-<thead>
-<tr><th>#</th><th>Proof component</th><th>v1326</th><th>v1339</th></tr>
-</thead>
-<tbody>
-<tr><td>1</td><td>Analytic foundations of Dirichlet <em>L</em>-functions</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>2</td><td>Reduction to a weighted prime-sum estimate</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>3</td><td>Explicit transforms and zero detection</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>4</td><td>Selection of auxiliary quadratic characters</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>5</td><td>Number fields and arithmetic weights</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>6</td><td>Galois cohomology and local integrality framework</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>7</td><td>Iterated theta lifts and period construction</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>8</td><td>Bessel periods, lattices and Gram comparison</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
-<tr><td>9</td><td>Uniform cohomology bound</td><td><span class="progress-status candidate">Candidate</span></td><td><span class="progress-status candidate">Candidate</span></td></tr>
-<tr><td>10</td><td>Theta period upper bound</td><td><span class="progress-status candidate">Candidate</span></td><td><span class="progress-status candidate">Candidate</span></td></tr>
-<tr><td>11</td><td>Designated integral pairing lower bound</td><td><span class="progress-status candidate">Candidate</span></td><td><span class="progress-status candidate">Candidate</span></td></tr>
-</tbody>
-</table>
-</div>
-<p class="progress-legend"><strong>Written</strong> means that the manuscript contains an argument or construction for the component. <strong>Candidate</strong> means that a formerly critical obstruction is addressed by a claimed estimate or substitute route requiring priority audit. Neither label means independently verified. The 8+3 classification is qualitative, not a numerical proof-completion percentage.</p>
-
-<h3>The three principal bottlenecks</h3>
-<div class="blocker-table-wrap">
-<table class="blocker-table">
-<thead><tr><th>Historical obstacle</th><th>v1326 candidate route</th><th>v1339 candidate route</th></tr></thead>
-<tbody>
-<tr><th scope="row">Uniform cohomology bound</th><td>Theorems 87.59 and 19.51 control finite-place losses on the selected period data.</td><td>Theorem 826.6 controls denominators of tested projections; its use in Theorem 830.9 is critical.</td></tr>
-<tr><th scope="row">Theta period upper bound</th><td>Proposition 9.123 controls the archimedean norm of the witness used in the finite-place calculation.</td><td>Proposition 835.43 and Corollary 835.46 control short rows; Proposition 835.59 and Theorem 835.60 address complementary periods.</td></tr>
-<tr><th scope="row">Designated integral pairing lower bound</th><td>Proposition 9.119 and Theorem 9.122 replace the original comparison by a fixed nonzero witness and its finite divisor.</td><td>Theorem 830.9 and Corollary 835.46 provide the claimed reciprocal height; the mixed point tests in Proposition 830.12 are particularly important.</td></tr>
-</tbody>
-</table>
-</div>
-<p class="progress-note">These are functional correspondences, not assertions that the old three statements have literally been proved in their original formulations. Both routes require the direct and reciprocal comparisons to concern the same arithmetic data.</p>
-
-</section>
-
-<section id="previous-editions">
-<h2>Previous Editions — Original Reconstruction</h2>
-<p><strong>Edition 1305</strong> &middot; 30 November 2026 &middot; 35 volumes &middot; 3,926 pages<br>
-<a href="v1305/Dirichlet-GRH-v1305.zip">Download the archived Edition 1305 (ZIP)</a></p>
-<p><strong>Edition 930</strong> &middot; 27 November 2026 &middot; 27 volumes &middot; 2,846 pages<br>
-<a href="v930/Dirichlet-GRH-v930.zip">Download the archived Edition 930 (ZIP)</a></p>
-<p><strong>Edition 700</strong> &middot; 26 November 2026 &middot; 20 volumes<br>
-<a href="v700/Dirichlet-GRH-v700.zip">Download the archived Edition 700 (ZIP)</a></p>
-</section>
-
-<section id="archived-v1305-volumes">
-<h2>Edition 1305 — Archived Volume-by-Volume Files</h2>
-<p>The following volume-by-volume links are retained for the earlier 35-volume Edition 1305. They are historical files; the current original and compact reconstructions are listed at the bottom of this page.</p>
-<ul class="volumes">
-<li><span class="volume-label">Volume I</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">Dirichlet zeros, prime sums and the arithmetic reduction</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-I.tex">LaTeX</a>]</span> <span class="format">127 pp.</span></span></li>
-<li><span class="volume-label">Volume II</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-II.pdf">Period inequalities and local data on common fields</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-II.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-II.tex">LaTeX</a>]</span> <span class="format">157 pp.</span></span></li>
-<li><span class="volume-label">Volume III</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-III.pdf">Local conditions and the Selmer groups of twists</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-III.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-III.tex">LaTeX</a>]</span> <span class="format">123 pp.</span></span></li>
-<li><span class="volume-label">Volume IV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-IV.pdf">Trace extensions and cup products along Frobenius orbits</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IV.tex">LaTeX</a>]</span> <span class="format">87 pp.</span></span></li>
-<li><span class="volume-label">Volume V</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-V.pdf">Higher-rank local cohomology at spherical and ramified primes</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-V.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-V.tex">LaTeX</a>]</span> <span class="format">99 pp.</span></span></li>
-<li><span class="volume-label">Volume VI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-VI.pdf">Cyclotomic descent and relative strict orders</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VI.tex">LaTeX</a>]</span> <span class="format">111 pp.</span></span></li>
-<li><span class="volume-label">Volume VII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-VII.pdf">Class groups, special values and strict orders</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VII.tex">LaTeX</a>]</span> <span class="format">106 pp.</span></span></li>
-<li><span class="volume-label">Volume VIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-VIII.pdf">Marked Galois deformations and trace congruences</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-VIII.tex">LaTeX</a>]</span> <span class="format">92 pp.</span></span></li>
-<li><span class="volume-label">Volume IX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-IX.pdf">Cuspidal families, auxiliary fields and integral trace quotients</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-IX.tex">LaTeX</a>]</span> <span class="format">115 pp.</span></span></li>
-<li><span class="volume-label">Volume X</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-X.pdf">Selmer descent and Hecke support at prescribed weights</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-X.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-X.tex">LaTeX</a>]</span> <span class="format">92 pp.</span></span></li>
-<li><span class="volume-label">Volume XI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XI.pdf">Frobenius traces and symplectic deformation multiplicities</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XI.tex">LaTeX</a>]</span> <span class="format">117 pp.</span></span></li>
-<li><span class="volume-label">Volume XII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XII.pdf">Projected torus periods and local Frobenius tests</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XII.tex">LaTeX</a>]</span> <span class="format">89 pp.</span></span></li>
-<li><span class="volume-label">Volume XIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XIII.pdf">Integral projections, congruence modules and Selmer bounds</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIII.tex">LaTeX</a>]</span> <span class="format">118 pp.</span></span></li>
-<li><span class="volume-label">Volume XIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XIV.pdf">Strict cohomology at exceptional weights</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIV.tex">LaTeX</a>]</span> <span class="format">119 pp.</span></span></li>
-<li><span class="volume-label">Volume XV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XV.pdf">Cuspidal companions and ordinary Hecke fibers</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XV.tex">LaTeX</a>]</span> <span class="format">96 pp.</span></span></li>
-<li><span class="volume-label">Volume XVI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XVI.pdf">CM theta derivatives and Frobenius translates</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVI.tex">LaTeX</a>]</span> <span class="format">137 pp.</span></span></li>
-<li><span class="volume-label">Volume XVII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XVII.pdf">Unitary branching, seesaw and the global theta chain</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVII.tex">LaTeX</a>]</span> <span class="format">100 pp.</span></span></li>
-<li><span class="volume-label">Volume XVIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XVIII.pdf">Terminal Hecke operators and first occurrence</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XVIII.tex">LaTeX</a>]</span> <span class="format">141 pp.</span></span></li>
-<li><span class="volume-label">Volume XIX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XIX.pdf">Definite periods and the first two theta exchanges</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XIX.tex">LaTeX</a>]</span> <span class="format">82 pp.</span></span></li>
-<li><span class="volume-label">Volume XX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XX.pdf">The third theta exchange</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XX.tex">LaTeX</a>]</span> <span class="format">98 pp.</span></span></li>
-<li><span class="volume-label">Volume XXI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXI.pdf">Integral theta projections and critical torus periods</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXI.tex">LaTeX</a>]</span> <span class="format">136 pp.</span></span></li>
-<li><span class="volume-label">Volume XXII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXII.pdf">Terminal period lattices, divisors and archimedean norms</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXII.tex">LaTeX</a>]</span> <span class="format">95 pp.</span></span></li>
-<li><span class="volume-label">Volume XXIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXIII.pdf">Bessel integrals, unfolding and terminal restrictions</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIII.tex">LaTeX</a>]</span> <span class="format">105 pp.</span></span></li>
-<li><span class="volume-label">Volume XXIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXIV.pdf">Terminal characters, measures and period normalizations</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIV.tex">LaTeX</a>]</span> <span class="format">145 pp.</span></span></li>
-<li><span class="volume-label">Volume XXV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXV.pdf">Local measures, marked lattices and Hecke factors</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXV.tex">LaTeX</a>]</span> <span class="format">98 pp.</span></span></li>
-<li><span class="volume-label">Volume XXVI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXVI.pdf">Real theta norms and relative matrix coefficients</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVI.tex">LaTeX</a>]</span> <span class="format">92 pp.</span></span></li>
-<li><span class="volume-label">Volume XXVII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXVII.pdf">Rational flags, mass formulas and marked traces</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVII.tex">LaTeX</a>]</span> <span class="format">108 pp.</span></span></li>
-<li><span class="volume-label">Volume XXVIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXVIII.pdf">Terminal frequencies and signed orbital integrals</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXVIII.tex">LaTeX</a>]</span> <span class="format">130 pp.</span></span></li>
-<li><span class="volume-label">Volume XXIX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXIX.pdf">Integral coefficient lattices and branching periods</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXIX.tex">LaTeX</a>]</span> <span class="format">121 pp.</span></span></li>
-<li><span class="volume-label">Volume XXX</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXX.pdf">Signed theta columns and terminal covectors</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXX.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXX.tex">LaTeX</a>]</span> <span class="format">108 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXI</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXI.pdf">Rational flags and the second moment of Bessel periods</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXI.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXI.tex">LaTeX</a>]</span> <span class="format">141 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXII.pdf">Local Bessel periods and relative Gram transforms</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXII.tex">LaTeX</a>]</span> <span class="format">93 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXIII</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIII.pdf">Local transforms in the rational frequency sum</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIII.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIII.tex">LaTeX</a>]</span> <span class="format">91 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.pdf">Theta Gram operators and the arithmetic reference period</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.tex">LaTeX</a>]</span> <span class="format">131 pp.</span></span></li>
-<li><span class="volume-label">Volume XXXV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.pdf">Short integral forms and the terminal determinant</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.tex">LaTeX</a>]</span> <span class="format">126 pp.</span></span></li>
-</ul>
-</section>
-
-<section id="further-simplification">
-<h2>Previous Compact Versions</h2>
-<p>This section preserves earlier snapshots of the compact approach to Dirichlet GRH. Version 1300 is a previous compact reconstruction; the current compact reconstruction, v1339, is presented below under Current Manuscripts.</p>
-<p><strong>Version 1300 (previous compact version)</strong> &middot; 30 November 2026 &middot; 1,382 pages</p>
-<p><em>Toward a Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions</em></p>
-<p><a href="simplification/v1300.pdf">PDF manuscript</a></p>
-<p class="meta">Earlier versions: Version 653 &middot; 28 November 2026 &middot; 920 pages (<a href="simplification/v653.pdf">PDF</a> &middot; <a href="simplification/v653.tex">LaTeX</a>); Version 555 (<a href="simplification/v555.pdf">PDF</a> &middot; <a href="simplification/v555.tex">LaTeX</a>).</p>
-</section>
-
 <section id="current-manuscripts">
 <h2>Current Manuscripts</h2>
-<p>These are the two current research snapshots. The original reconstruction is stored in <code>v1326/</code>; the compact reconstruction is stored in the existing <code>simplification/</code> directory. Earlier versions are archived in the sections above.</p>
+<p>These are the two current research manuscripts, representing complementary approaches to the problem.</p>
 
 <div class="manuscript-card">
 <h3>Original Lean Reconstruction &mdash; v1326</h3>
@@ -253,13 +145,11 @@ footer {
 <p class="manuscript-links"><a href="simplification/v1339.pdf">Read the complete manuscript (PDF)</a></p>
 </div>
 </section>
-
 <section id="feedback">
 <h2>Feedback</h2>
 <p><a href="mailto:drdmath@amss.ac.cn">drdmath@amss.ac.cn</a></p>
 </section>
 </main>
-
 <footer>Last updated: 2 December 2026</footer>
 </div>
 </body>

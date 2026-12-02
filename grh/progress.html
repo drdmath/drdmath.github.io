@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An ongoing human-readable proof project on the generalized Riemann hypothesis for Dirichlet L-functions.">
+<title>Current Progress — GRH Human-Readable Proof Project</title>
+<style>
+:root { color-scheme: light; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65; color: #222; background: #fff; margin: 0;
+}
+.container { max-width: 900px; margin: 60px auto; padding: 0 30px 60px; }
+header { margin-bottom: 36px; border-bottom: 1px solid #ddd; padding-bottom: 22px; }
+h1 { font-size: 2.05em; line-height: 1.3; font-weight: normal; margin: 15px 0 8px; }
+h2 { font-size: 1.45em; margin: 36px 0 15px; font-weight: normal; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+h3 { font-size: 1.12em; font-weight: normal; margin: 24px 0 10px; }
+p { font-size: 1.02em; }
+a { color: #1656a3; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.meta, .format { color: #666; }
+.meta { font-size: .92em; }
+.status, .progress-note {
+  border-left: 2px solid #b9c2cb; padding-left: 14px; color: #4e555c;
+}
+.progress-summary {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px; margin: 16px 0 20px;
+}
+.progress-route, .manuscript-card {
+  background: #f7f8f9; border: 1px solid #e5e9ed; padding: 15px 17px;
+}
+.progress-route strong { display: block; margin-bottom: 5px; }
+.progress-route p, .manuscript-card p { margin: 5px 0; font-size: .96em; }
+.route-table-wrap, .progress-table-wrap, .blocker-table-wrap {
+  overflow-x: auto; margin: 14px 0 8px;
+}
+.route-table, .progress-table, .blocker-table {
+  width: 100%; border-collapse: collapse; font-size: .94em; line-height: 1.48;
+}
+.route-table th, .route-table td,
+.progress-table th, .progress-table td,
+.blocker-table th, .blocker-table td {
+  text-align: left; vertical-align: top; padding: 8px 9px;
+  border-bottom: 1px solid #e8e8e8;
+}
+.route-table th, .progress-table th, .blocker-table th {
+  border-bottom: 1px solid #999; font-weight: bold;
+}
+.route-table { min-width: 700px; }
+.progress-table { min-width: 720px; }
+.progress-table th:first-child, .progress-table td:first-child {
+  width: 38px; text-align: center;
+}
+.progress-table th:nth-child(3), .progress-table th:nth-child(4) { width: 125px; }
+.blocker-table { min-width: 720px; }
+.blocker-table th { width: 175px; }
+.progress-status {
+  display: inline-block; padding: 2px 7px; border-radius: 3px;
+  font-size: .88em; white-space: nowrap;
+}
+.progress-status.written { color: #326c4d; background: #e8f1eb; }
+.progress-status.candidate { color: #8a5a17; background: #f7efdf; }
+.progress-legend { color: #666; font-size: .9em; margin-top: 8px; }
+.manuscript-card { margin: 14px 0; }
+.manuscript-card h3 { margin-top: 0; }
+.manuscript-links { margin-top: 10px !important; }
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  margin: 20px 0 30px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: .94em;
+}
+.section-nav a { white-space: nowrap; }
+@media(max-width:600px) {
+  .section-nav { gap: 8px 15px; margin-top: 16px; }
+}
+footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid #ddd;
+  color: #777; font-size: .9em;
+}
+@media(max-width:600px) {
+  .container { margin: 30px auto; padding: 0 20px 40px; }
+  h1 { font-size: 1.7em; }
+  .progress-summary { grid-template-columns: 1fr; }}
+
+
+.nav-current { color: #555; font-weight: bold; white-space: nowrap; }
+.page-intro { margin: 18px 0 30px; color: #555; }
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 20px 0 30px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: .95em;
+}
+.section-nav a, .section-nav span { white-space: nowrap; }
+.nav-current { color: #555; font-weight: bold; }
+@media(max-width:600px) {
+  .section-nav { gap: 8px 15px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<a href="../">&larr; Back to personal homepage</a>
+<h1>GRH Human-Readable Proof Project (Ongoing)</h1>
+<div class="meta">The generalized Riemann hypothesis for Dirichlet <em>L</em>-functions</div>
+</header>
+<nav class="section-nav" aria-label="Project sections">
+<a href="index.html#overview">Overview</a>
+<span class="nav-current" aria-current="page">Current Progress</span>
+<a href="index.html#current-manuscripts">Current Manuscripts</a>
+<a href="index.html#feedback">Feedback</a>
+</nav>
+<main>
+<section id="progress">
+<h2>Current Progress</h2>
+<p class="meta">Technical progress snapshot &middot; 2 December 2026</p>
+<p>Both manuscripts now contain a candidate route from the principal arithmetic estimates to Dirichlet GRH. The original route gives an explicit unconditional final presentation; the compact route offers a substantially shorter reconstruction and a later chain of results intended to discharge the conditions in its main deduction. The remaining work is now concentrated on auditing the arithmetic comparison estimates and their compatibility.</p>
+
+<div class="progress-summary">
+  <div class="progress-route">
+    <strong>v1326 &mdash; Original Lean reconstruction</strong>
+    <p>35 volumes &middot; 3,999 pages (guide) &middot; 157 sections</p>
+    <p>Fixed quadratic twist and first-node norm comparison. Volume I states an unconditional Main Theorem; the final comparison and its uniformity require priority audit.</p>
+  </div>
+  <div class="progress-route">
+    <strong>v1339 &mdash; Compact Lean reconstruction</strong>
+    <p>1,437 pages &middot; 835 numbered sections</p>
+    <p>Matched direct and reciprocal Gram determinants at a selected endpoint. Theorem 2.12 is conditional; later results offer a candidate route to discharge its hypotheses.</p>
+  </div>
+</div>
+
+<h3>Comparison of the two routes</h3>
+<div class="route-table-wrap">
+<table class="route-table">
+<thead>
+<tr><th>Feature</th><th>v1326 &mdash; Original route</th><th>v1339 &mdash; Compact route</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Extent</th><td>35 volumes; 3,999 pages (guide); 157 sections</td><td>1,437 pages; 835 numbered sections</td></tr>
+<tr><th scope="row">Main argument</th><td>Fixed quadratic twist; first-node norm comparison</td><td>Matched direct and reciprocal Gram determinants at a selected endpoint</td></tr>
+<tr><th scope="row">Main theorem</th><td>Unconditional statement in Volume I</td><td>Target Conjecture 1.2; conditional Theorem 2.12</td></tr>
+<tr><th scope="row">Current assessment</th><td>Candidate closure written explicitly</td><td>Candidate closure by combining later results</td></tr>
+<tr><th scope="row">Independent verification</th><td>Not established</td><td>Not established</td></tr>
+</tbody>
+</table>
+</div>
+<p class="progress-note">The compact reconstruction has about 36% of the page count of v1326. Page count is not a measure of mathematical completeness, and the section counts are not directly comparable.</p>
+
+<h3>The eleven proof components</h3>
+<div class="progress-table-wrap">
+<table class="progress-table">
+<thead>
+<tr><th>#</th><th>Proof component</th><th>v1326</th><th>v1339</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Analytic foundations of Dirichlet <em>L</em>-functions</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>2</td><td>Reduction to a weighted prime-sum estimate</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>3</td><td>Explicit transforms and zero detection</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>4</td><td>Selection of auxiliary quadratic characters</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>5</td><td>Number fields and arithmetic weights</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>6</td><td>Galois cohomology and local integrality framework</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>7</td><td>Iterated theta lifts and period construction</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>8</td><td>Bessel periods, lattices and Gram comparison</td><td><span class="progress-status written">Written</span></td><td><span class="progress-status written">Written</span></td></tr>
+<tr><td>9</td><td>Uniform cohomology bound</td><td><span class="progress-status candidate">Candidate</span></td><td><span class="progress-status candidate">Candidate</span></td></tr>
+<tr><td>10</td><td>Theta period upper bound</td><td><span class="progress-status candidate">Candidate</span></td><td><span class="progress-status candidate">Candidate</span></td></tr>
+<tr><td>11</td><td>Designated integral pairing lower bound</td><td><span class="progress-status candidate">Candidate</span></td><td><span class="progress-status candidate">Candidate</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="progress-legend"><strong>Written</strong> means that the manuscript contains an argument or construction for the component. <strong>Candidate</strong> means that a formerly critical obstruction is addressed by a claimed estimate or substitute route requiring priority audit. Neither label means independently verified. The 8+3 classification is qualitative, not a numerical proof-completion percentage.</p>
+
+<h3>The three principal bottlenecks</h3>
+<div class="blocker-table-wrap">
+<table class="blocker-table">
+<thead><tr><th>Historical obstacle</th><th>v1326 candidate route</th><th>v1339 candidate route</th></tr></thead>
+<tbody>
+<tr><th scope="row">Uniform cohomology bound</th><td>Theorems 87.59 and 19.51 control finite-place losses on the selected period data.</td><td>Theorem 826.6 controls denominators of tested projections; its use in Theorem 830.9 is critical.</td></tr>
+<tr><th scope="row">Theta period upper bound</th><td>Proposition 9.123 controls the archimedean norm of the witness used in the finite-place calculation.</td><td>Proposition 835.43 and Corollary 835.46 control short rows; Proposition 835.59 and Theorem 835.60 address complementary periods.</td></tr>
+<tr><th scope="row">Designated integral pairing lower bound</th><td>Proposition 9.119 and Theorem 9.122 replace the original comparison by a fixed nonzero witness and its finite divisor.</td><td>Theorem 830.9 and Corollary 835.46 provide the claimed reciprocal height; the mixed point tests in Proposition 830.12 are particularly important.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="progress-note">These are functional correspondences, not assertions that the old three statements have literally been proved in their original formulations. Both routes require the direct and reciprocal comparisons to concern the same arithmetic data.</p>
+
+</section>
+</main>
+<footer>Last updated: 2 December 2026</footer>
+</div>
+</body>
+</html>

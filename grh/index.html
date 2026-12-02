@@ -172,38 +172,10 @@ footer {
 </div>
 <p class="progress-note">These are functional correspondences, not assertions that the old three statements have literally been proved in their original formulations. Both routes require the direct and reciprocal comparisons to concern the same arithmetic data.</p>
 
-<h3>Priority audits and next steps</h3>
-<ol>
-<li><strong>Freeze both snapshots as milestones.</strong> Preserve the distinction between the original and compact source reconstructions.</li>
-<li><strong>Audit v1326.</strong> Trace the dependency chain from Theorems 87.59 and 19.51 through Proposition 9.126. Verify that the nonzero algebraic witness is independent of later auxiliary choices, that finite-place and archimedean estimates use identical lattices and metrics, and that all local clearing costs and constants are uniform. Identify any older open statements that may still be invoked.</li>
-<li><strong>Audit v1339.</strong> Check Theorem 830.9 and Proposition 830.12, then the transport in Corollary 835.46. Verify that Proposition 835.59 supplies every hypothesis of Theorem 835.60 and that the resulting complementary-row cost is valid.</li>
-<li><strong>Discharge the conditional theorem if the audits succeed.</strong> Verify that the chain is unconditional and compatible with the selected endpoint, twists, metrics and quantifiers of Theorem 2.12. Then reconcile the abstract, flowchart and proof-status language, keeping conditional alternatives clearly identified.</li>
-<li><strong>Cross-check the Lean declarations and dependencies.</strong> Maintain a ledger of definitions, normalization conventions, parameter ranges and remaining gaps before major compression.</li>
-</ol>
-<p class="progress-note"><strong>Scope of this assessment.</strong> The current report is a targeted textual and dependency-interface review, not a line-by-line audit of all pages or an independent replay of either Lean codebase. It does not certify the underlying GRH theorem or either reconstruction.</p>
-</section>
-
-<section id="current-manuscripts">
-<h2>Current Manuscripts</h2>
-<p>The two reconstructions are distinct research snapshots and are presented separately.</p>
-
-<div class="manuscript-card">
-<h3>Original Lean Reconstruction &mdash; v1326</h3>
-<p><strong>35 volumes &middot; 3,999 pages (guide) &middot; 157 sections</strong></p>
-<p>The original route fixes a quadratic twist and uses a first-node norm comparison. Volume I presents an unconditional Main Theorem. Its key arithmetic comparison and uniformity remain under audit.</p>
-<p class="manuscript-links"><a href="v1326/Dirichlet-GRH-v1326-Volume-I.pdf">Read Volume I (PDF)</a> &middot; <a href="v1326/Dirichlet-GRH-v1326-Volume-I.tex">Volume I (LaTeX)</a> &middot; <a href="v1326/Dirichlet-GRH-v1326.zip">Download all 35 volumes and LaTeX sources (ZIP)</a></p>
-</div>
-
-<div class="manuscript-card">
-<h3>Compact Lean Reconstruction &mdash; v1339</h3>
-<p><strong>1,437 pages &middot; 835 numbered sections</strong></p>
-<p>The compact route matches direct and reciprocal Gram determinants at a selected endpoint. Theorem 2.12 remains conditional in the manuscript; later results provide a candidate route for discharging its hypotheses.</p>
-<p class="manuscript-links"><a href="simplification/v1339.pdf">Read the complete manuscript (PDF)</a></p>
-</div>
 </section>
 
 <section id="previous-editions">
-<h2>Previous Editions</h2>
+<h2>Previous Editions — Original Reconstruction</h2>
 <p><strong>Edition 1305</strong> &middot; 30 November 2026 &middot; 35 volumes &middot; 3,926 pages<br>
 <a href="v1305/Dirichlet-GRH-v1305.zip">Download the archived Edition 1305 (ZIP)</a></p>
 <p><strong>Edition 930</strong> &middot; 27 November 2026 &middot; 27 volumes &middot; 2,846 pages<br>
@@ -212,18 +184,9 @@ footer {
 <a href="v700/Dirichlet-GRH-v700.zip">Download the archived Edition 700 (ZIP)</a></p>
 </section>
 
-<section id="further-simplification">
-<h2>Further Simplification</h2>
-<p>A parallel line of work within this project explores a further simplification of the approach to Dirichlet GRH. It remains a work in progress.</p>
-<p><strong>Version 1300</strong> &middot; 30 November 2026 &middot; 1,382 pages</p>
-<p><em>Toward a Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions</em></p>
-<p><a href="simplification/v1300.pdf">PDF manuscript</a></p>
-<p class="meta">Earlier versions: Version 653 &middot; 28 November 2026 &middot; 920 pages (<a href="simplification/v653.pdf">PDF</a> &middot; <a href="simplification/v653.tex">LaTeX</a>); Version 555 (<a href="simplification/v555.pdf">PDF</a> &middot; <a href="simplification/v555.tex">LaTeX</a>).</p>
-</section>
-
 <section id="archived-v1305-volumes">
-<h2>Archived Manuscript: Edition 1305</h2>
-<p>The following volume-by-volume links are retained for the earlier 35-volume Edition 1305. The current reconstructions are v1326 and v1339.</p>
+<h2>Edition 1305 — Archived Volume-by-Volume Files</h2>
+<p>The following volume-by-volume links are retained for the earlier 35-volume Edition 1305. They are historical files; the current original and compact reconstructions are listed at the bottom of this page.</p>
 <ul class="volumes">
 <li><span class="volume-label">Volume I</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">Dirichlet zeros, prime sums and the arithmetic reduction</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-I.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-I.tex">LaTeX</a>]</span> <span class="format">127 pp.</span></span></li>
 <li><span class="volume-label">Volume II</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-II.pdf">Period inequalities and local data on common fields</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-II.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-II.tex">LaTeX</a>]</span> <span class="format">157 pp.</span></span></li>
@@ -261,6 +224,34 @@ footer {
 <li><span class="volume-label">Volume XXXIV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.pdf">Theta Gram operators and the arithmetic reference period</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXIV.tex">LaTeX</a>]</span> <span class="format">131 pp.</span></span></li>
 <li><span class="volume-label">Volume XXXV</span><span><a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.pdf">Short integral forms and the terminal determinant</a> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.pdf">PDF</a>]</span> <span class="format">[<a href="v1305/Dirichlet-GRH-v1305-Volume-XXXV.tex">LaTeX</a>]</span> <span class="format">126 pp.</span></span></li>
 </ul>
+</section>
+
+<section id="further-simplification">
+<h2>Previous Compact Versions</h2>
+<p>This section preserves earlier snapshots of the compact approach to Dirichlet GRH. Version 1300 is a previous compact reconstruction; the current compact reconstruction, v1339, is presented below under Current Manuscripts.</p>
+<p><strong>Version 1300 (previous compact version)</strong> &middot; 30 November 2026 &middot; 1,382 pages</p>
+<p><em>Toward a Proof of the Generalized Riemann Hypothesis for Dirichlet L-functions</em></p>
+<p><a href="simplification/v1300.pdf">PDF manuscript</a></p>
+<p class="meta">Earlier versions: Version 653 &middot; 28 November 2026 &middot; 920 pages (<a href="simplification/v653.pdf">PDF</a> &middot; <a href="simplification/v653.tex">LaTeX</a>); Version 555 (<a href="simplification/v555.pdf">PDF</a> &middot; <a href="simplification/v555.tex">LaTeX</a>).</p>
+</section>
+
+<section id="current-manuscripts">
+<h2>Current Manuscripts</h2>
+<p>These are the two current research snapshots. The original reconstruction is stored in <code>v1326/</code>; the compact reconstruction is stored in the existing <code>simplification/</code> directory. Earlier versions are archived in the sections above.</p>
+
+<div class="manuscript-card">
+<h3>Original Lean Reconstruction &mdash; v1326</h3>
+<p><strong>35 volumes &middot; 3,999 pages (guide) &middot; 157 sections</strong></p>
+<p>The original route fixes a quadratic twist and uses a first-node norm comparison. Volume I presents an unconditional Main Theorem. Its key arithmetic comparison and uniformity remain under audit.</p>
+<p class="manuscript-links"><a href="v1326/Dirichlet-GRH-v1326-Volume-I.pdf">Read Volume I (PDF)</a> &middot; <a href="v1326/Dirichlet-GRH-v1326-Volume-I.tex">Volume I (LaTeX)</a> &middot; <a href="v1326/Dirichlet-GRH-v1326.zip">Download all 35 volumes and LaTeX sources (ZIP)</a></p>
+</div>
+
+<div class="manuscript-card">
+<h3>Compact Lean Reconstruction &mdash; v1339</h3>
+<p><strong>1,437 pages &middot; 835 numbered sections</strong></p>
+<p>The compact route matches direct and reciprocal Gram determinants at a selected endpoint. Theorem 2.12 remains conditional in the manuscript; later results provide a candidate route for discharging its hypotheses.</p>
+<p class="manuscript-links"><a href="simplification/v1339.pdf">Read the complete manuscript (PDF)</a></p>
+</div>
 </section>
 
 <section id="feedback">
